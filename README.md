@@ -1,18 +1,14 @@
-# React + Vite
+# StudyFlow
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> **AI가 공부 계획을 짜 주고, 공부 타이머·할 일 체크·학습 유형 분석·공유 카드까지 이어지는 학생용 공부 관리 웹앱.**
 
-Currently, two official plugins are available:
+- **만든 때:** 2026년 4월 7일 ~ 5월 7일
+- **스택:** React 19, Vite, Supabase(로그인·DB), Claude API(`api/generate.js` 서버리스 함수로 계획 생성), PWA
+- **실행:**
+  1. `.env`에 `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` 넣기 (서버 함수에는 `ANTHROPIC_API_KEY`)
+  2. `npm install` → `npm run dev`
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-
-LIVE DEMO (beta) -> https://studyflow-beta-ruddy.vercel.app/
+## 구조
+- `src/App.jsx` — 온보딩, 플랜 생성, 오늘의 세션·타이머, 학습 유형(완벽주의 학습러 / 꾸준한 실천가 / 성장 중인 도전자), 공유 카드
+- `src/lib/supabase.js` — Supabase 클라이언트
+- `api/generate.js` — Claude API로 공부 계획을 만드는 서버리스 함수 (키는 환경 변수로만)
